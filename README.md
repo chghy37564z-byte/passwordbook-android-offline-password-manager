@@ -1,10 +1,10 @@
 # 密码本 · Android 手机应用
 
-**适用设备：Android 8.0 及以上的安卓手机。** 下载 APK 到手机安装。已在小米手机验证。
+**适用设备：Android 8.0 及以上的安卓手机。** 下载 APK 到手机安装。
 
 密码本在手机本地离线运行，无需注册或联网。可记录账号密码、验证资料和二维码，并用搜索、分类和标签快速查找。支持浏览器 CSV 批量导入、CSV 导出和加密换机备份。
 
-[下载密码本 1.48（APK）](https://github.com/chghy37564z-byte/passwordbook-xiaomi-android-offline-password-manager/releases/download/v1.48/passwordbook-1.48.apk) · [仓库备用下载](./密码本-1.48.apk?raw=true) · [SHA-256 校验值](./SHA256SUMS.txt)
+[下载密码本 1.48（APK）](https://github.com/chghy37564z-byte/passwordbook-android-offline-password-manager/releases/download/v1.48/passwordbook-1.48.apk) · [仓库备用下载](./密码本-1.48.apk?raw=true) · [SHA-256 校验值](./SHA256SUMS.txt)
 
 ## 界面风格
 
@@ -14,7 +14,7 @@
 
 ## 安装
 
-1. 下载 APK，在 Android 手机上打开。最低支持 Android 8.0；小米手机已实机验证。其他桌面的快捷入口以系统实际显示为准。
+1. 下载 APK，在 Android 手机上打开。最低支持 Android 8.0；桌面小部件的快捷入口以手机系统实际显示为准。
 2. 系统若要求允许当前浏览器或文件管理器安装应用，可在本次安装时授予权限。
 3. 首次安装是空白密码本。用同签名的新版本覆盖安装会保留原有数据。升级前建议另存加密备份。
 
