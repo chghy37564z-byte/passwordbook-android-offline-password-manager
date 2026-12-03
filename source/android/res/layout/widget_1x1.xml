@@ -1,0 +1,6 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/widget_root" android:layout_width="match_parent" android:layout_height="match_parent" android:contentDescription="密码本">
+    <ImageView android:id="@+id/widget_bg_root" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/glitch_surface_chassis" android:importantForAccessibility="no" />
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:padding="9dp" android:layout_width="match_parent" android:layout_height="match_parent">
+        <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/widget_pixel_lock" android:importantForAccessibility="no" android:scaleType="fitCenter" android:id="@+id/widget_icon_root" />
+    </LinearLayout>
+</FrameLayout>

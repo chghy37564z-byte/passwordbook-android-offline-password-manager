@@ -2,7 +2,7 @@
 
 一款离线运行的 Android 密码记录工具。用来整理账号密码、验证资料和二维码，支持搜索、批量导入导出以及桌面小部件。界面采用复古像素风，使用紫色网格、阶梯边框和独立的快捷键配色。
 
-[下载密码本 1.48（APK）](./密码本-1.48.apk) · [SHA-256 校验值](./SHA256SUMS.txt) · [截图总览](./screenshots/00-review.png)
+[下载密码本 1.48（APK）](https://github.com/chghy37564z-byte/passwordbook/releases/download/v1.48/passwordbook-1.48.apk) · [仓库备用下载](./密码本-1.48.apk?raw=true) · [SHA-256 校验值](./SHA256SUMS.txt) · [截图总览](./screenshots/00-review.png)
 
 ![密码本功能截图总览](./screenshots/00-review.png)
 

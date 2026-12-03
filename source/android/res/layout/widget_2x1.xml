@@ -1,0 +1,13 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center" android:orientation="vertical" android:id="@+id/widget_root" android:layout_width="match_parent" android:layout_height="match_parent" android:contentDescription="密码本，搜索账号" android:paddingTop="3dp" android:paddingBottom="1dp" android:paddingStart="4dp" android:paddingEnd="4dp">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <ImageView android:id="@+id/widget_bg_root" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/glitch_surface_display" android:importantForAccessibility="no" />
+        <LinearLayout android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="9dp" android:paddingEnd="5dp" android:layout_width="match_parent" android:layout_height="match_parent">
+            <ImageView android:layout_width="31dp" android:layout_height="31dp" android:src="@drawable/widget_pixel_lock" android:importantForAccessibility="no" />
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:orientation="vertical" android:layout_weight="1" android:layout_marginStart="5dp" android:gravity="center_vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="搜索账号" android:textSize="12sp" android:textColor="#2B2148" android:maxLines="1" android:ellipsize="end" android:includeFontPadding="false" android:layout_marginTop="1dp" android:id="@+id/widget_label_root" />
+            </LinearLayout>
+            <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/widget_search" android:importantForAccessibility="no" android:padding="5dp" android:background="@drawable/glitch_surface_history" android:tint="#2B2148" android:id="@+id/widget_icon_root" />
+        </LinearLayout>
+    </FrameLayout>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="密码本" android:textColor="#FFFFFF" android:textSize="11sp" android:shadowColor="#382940" android:shadowRadius="2" android:includeFontPadding="false" android:layout_marginTop="3dp" />
+</LinearLayout>

@@ -1,0 +1,1152 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>密码本</title>
+<style>
+:root{color-scheme:light;--paper:#f4f0e4;--card:#fffcf3;--ink:#26372e;--soft:#59665d;--line:#dedbcf;--green:#294d3c;--mint:#dce9d6;--ochre:#f1dda9;font:15px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#e5e8dd;color:var(--ink)}main{min-height:100dvh;max-width:520px;margin:auto;padding:0 20px 110px;background:var(--paper);box-shadow:0 0 40px #23392a12}h1,h2,p{margin:0}h1{font-size:32px;letter-spacing:-.035em}h2{font-size:17px}header{display:flex;align-items:center;gap:14px;padding:34px 0 20px}header small{display:block}small,.muted{color:var(--soft)}button,input,select,textarea{font:inherit}button{min-height:44px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;color:var(--ink);background:var(--card);cursor:pointer}button:active{transform:translateY(1px)}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:2px solid #5b7751;outline-offset:2px}.primary{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}.secondary{background:var(--mint);border-color:transparent}.logo,.tile{display:grid;place-items:center;flex:none;color:var(--green);background:var(--mint);border-radius:11px}.logo{width:53px;height:53px;background:var(--green);color:#eff3d8;border-radius:14px}.logo i{position:relative;width:14px;height:14px;background:currentColor;box-shadow:4px 0 currentColor,-4px 0 currentColor}.logo i:before{content:"";position:absolute;left:1px;top:-7px;width:12px;height:9px;border:3px solid currentColor;border-bottom:0}.logo i:after{content:"";position:absolute;left:6px;top:5px;width:3px;height:5px;background:var(--green)}
+.search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:15px;margin-bottom:12px;padding:0 7px 0 13px}.search span{font-size:21px}.search input{border:0;background:none;min-height:50px;padding-left:0}.search button{border:0;background:transparent;color:var(--soft)}.rail{display:flex;gap:7px;overflow:auto;padding:2px 2px 9px;margin-bottom:7px;scrollbar-width:thin}.rail button{white-space:nowrap;min-height:38px;border-radius:20px;font-size:13px}.rail button[aria-pressed=true]{background:var(--mint);border-color:#9eb59a;font-weight:700}.head,.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.head{justify-content:space-between;margin-bottom:9px}.list{display:grid;gap:8px}.record{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:5px 9px 5px 5px}.record .open-record{display:flex;align-items:center;gap:10px;flex:1;min-width:0;border:0;background:transparent;text-align:left;padding:6px;min-height:59px}.record b,.record small{display:block;overflow-wrap:anywhere}.record b{font-size:16px}.tile{width:41px;height:41px;font-weight:800;image-rendering:pixelated}.record:nth-child(3n+2) .tile{background:#efe3c5}.record:nth-child(3n) .tile{background:#e3e6ed}.copy-quick{font-size:13px;white-space:nowrap;min-width:58px}.empty{padding:20px;color:var(--soft);background:var(--card);border-radius:14px}
+footer{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,520px);background:var(--paper);border-top:1px solid var(--line);padding:10px 20px calc(12px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1.15fr 1.25fr;gap:7px;z-index:2}footer button{min-height:49px}
+dialog{color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px 18px calc(18px + env(safe-area-inset-bottom));width:min(520px,100%);max-width:100%;max-height:88dvh;overflow:auto;margin:auto auto 0;box-shadow:0 -6px 40px #26372e25}dialog::backdrop{background:#1e302d80}dialog h2{font-size:22px}input,select,textarea{width:100%;min-width:0;min-height:44px;background:#fffef9;border:1px solid #c5c8ba;color:var(--ink);padding:9px;border-radius:10px}.fields{display:grid;gap:10px;margin:13px 0}.fields label{display:grid;gap:3px}.fields textarea{min-height:88px;resize:vertical}.fields details{border-top:1px solid var(--line);padding-top:7px}.fields summary{cursor:pointer;padding:6px 0}.fields details label{margin-top:8px}.error{color:#864723;margin-top:8px}.error:empty{margin:0}.toast{position:fixed;z-index:4;bottom:80px;left:50%;transform:translateX(-50%);background:var(--green);color:#fff;padding:10px 14px;border-radius:10px;max-width:90vw;white-space:nowrap}.toast[hidden]{display:none}.preview{max-height:140px;overflow:auto;white-space:pre-wrap;background:var(--mint);padding:8px;border-radius:8px;margin-bottom:8px}.detailsValue{overflow-wrap:anywhere}.inline{display:flex;gap:6px}.inline button{white-space:nowrap}.methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.methods button{padding:7px 3px}.methods [aria-pressed=true]{background:var(--mint);border-color:#9eb59a}.wide{width:100%}
+@media(max-width:380px){main{padding-inline:13px}footer{padding-inline:13px}header{padding-top:24px}}
+/* Pixel theme shared by the home screen and action sheets. */
+:root{--paper:#eae5ff;--card:#fff9ec;--ink:#231b46;--soft:#52476d;--line:#42336b;--green:#4c3cb4;--mint:#c9f2df;--ochre:#ffe3a2;--px-shadow:#a59acb}
+body{background-color:#d8d2f2;background-image:radial-gradient(#aaa0cf 1px,transparent 1px);background-size:16px 16px}
+main{background:var(--paper);box-shadow:7px 0 #c4b9e5,-7px 0 #c4b9e5}
+header{position:relative;isolation:isolate;margin:0 -20px 12px;padding:10px 20px;min-height:0;overflow:hidden;background:#cfc4ff;border-bottom:3px solid var(--line)}
+header:before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#8e7aca 1px,transparent 1px);background-size:8px 8px;mask-image:linear-gradient(90deg,transparent 24%,black)}
+h1{font-size:23px;font-weight:900;letter-spacing:.045em;text-shadow:2px 2px #fff9ec}
+header small{font-size:11px;margin-top:0;color:#40325f}
+.logo{display:none}
+.pixel-art{width:48px;height:48px;flex:none;margin-left:auto;image-rendering:pixelated}
+button,input,textarea,select,.search,.record,.tile,.empty,.preview,.toast,dialog{border-radius:0}
+button{border:2px solid var(--line);box-shadow:2px 2px var(--px-shadow);min-height:44px}
+button:active{transform:translate(2px,2px);box-shadow:none}
+.primary{background:#5849c6;border-color:#302365;box-shadow:3px 3px #302365;color:#fff}
+.secondary{background:#c9f2df;border:2px solid var(--line)}
+.search{background:#fff9ec;border:2px solid var(--line);box-shadow:3px 3px var(--px-shadow);margin-bottom:15px}
+.search span{font:900 22px/1 monospace;color:#5849c6}
+.search button{box-shadow:none}
+.rail{margin-bottom:12px}
+.rail button{border-radius:0;border:2px solid var(--line);background:#fff9ec}
+.rail button[aria-pressed=true]{background:var(--mint);border-color:var(--line);box-shadow:2px 2px #709484}
+.head{padding-inline:1px}h2{font-weight:900;letter-spacing:.04em}
+.record{border:2px solid var(--line);box-shadow:3px 3px var(--px-shadow);padding-right:9px}
+.record .open-record{box-shadow:none}
+.tile{background:#c9f2df;border:2px solid var(--line);box-shadow:2px 2px #9a92b3}
+.tile canvas{width:24px;height:24px;image-rendering:pixelated}
+.record:nth-child(3n+2) .tile{background:#ffe3a2}.record:nth-child(3n) .tile{background:#dcd3ff}
+.copy-quick{background:#ede8ff;border:2px solid #6a598f;box-shadow:2px 2px #b7aad6}
+footer{background:#cfc4ff;border-top:3px solid var(--line)}
+dialog{border:3px solid var(--line);box-shadow:5px -5px #a69ac3}
+dialog{margin:auto;width:min(470px,calc(100% - 32px));box-shadow:5px 5px #a69ac3}
+input,select,textarea{border:2px solid #76668f}.methods [aria-pressed=true]{border-color:var(--line)}
+@media(max-width:380px){header{margin-inline:-13px;padding-inline:13px}h1{font-size:21px}}
+.related{display:grid;gap:6px}.related button{text-align:left}.qr-image{display:block;max-width:min(100%,240px);max-height:240px;object-fit:contain;image-rendering:pixelated}.timestamps{display:grid;gap:2px}.link-options label{display:flex;align-items:center;gap:8px}.link-options input{width:20px;min-height:20px}.record-meta{font-size:12px}
+/* Compact account list keeps a full touch target inside each row. */
+main{padding-bottom:80px}
+header{padding-block:7px;margin-bottom:8px}
+.pixel-art{width:32px;height:32px}
+.search{margin-bottom:6px;box-shadow:2px 2px var(--px-shadow)}
+.search input,.search button{min-height:48px}
+.rail{margin-bottom:4px;padding-bottom:5px}
+.rail button{min-height:48px;padding:3px 9px}
+section>.head{margin-bottom:4px}
+.list{gap:0;border:2px solid var(--line);background:var(--card);box-shadow:2px 2px var(--px-shadow)}
+.list .record{padding:0 4px 0 1px;border:0;box-shadow:none;gap:3px}
+.list .record+.record{border-top:1px solid #c9bde5}
+.list .open-record{min-height:48px;padding:2px 5px;gap:7px}
+.list .record{min-width:0;overflow:hidden}
+.list .open-record{flex:1 1 0;min-width:0;overflow:hidden}
+.list .open-record>div{flex:1 1 0;min-width:0;overflow:hidden}
+.site-group{display:grid;gap:5px;min-width:0;padding:6px;border:1px solid var(--line);background:var(--card)}
+.site-group h3{font-size:12px;margin:0 3px;overflow-wrap:anywhere}
+.site-group .record-meta{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.related button{overflow-wrap:anywhere}
+.list .copy-quick,.list .batch-check{flex:none}
+.list .record b{direction:ltr;text-align:left}
+.list .record b,.list .record small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list .record b{font-size:14px;line-height:1.22}
+.list .record small{font-size:11px;line-height:1.24}
+.list .tile{width:27px;height:27px;box-shadow:none}
+.list .tile canvas{width:16px;height:16px}
+.list .copy-quick{min-height:48px;min-width:52px;border:0;box-shadow:none;padding:0 5px;font-size:12px;background:transparent;color:#49388b}
+.list .copy-quick:active{transform:none;background:#ded3ff}
+footer{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+footer button{min-height:48px;padding:4px;font-size:13px}
+/* Texture sits behind the controls and adds no height to the list. */
+body{
+ background-color:#d8d0f2;
+ background-image:radial-gradient(#a79bc9 1px,transparent 1px),linear-gradient(90deg,#c9bde6 1px,transparent 1px),linear-gradient(#c9bde6 1px,transparent 1px);
+ background-size:8px 8px,32px 32px,32px 32px;
+}
+main{
+ background-color:#eee8ff;
+ background-image:linear-gradient(90deg,#e1d8f5 1px,transparent 1px),linear-gradient(#e1d8f5 1px,transparent 1px);
+ background-size:24px 24px;
+}
+header{background-color:#cfc4ff}
+header::after{
+ content:"";position:absolute;z-index:-1;pointer-events:none;inset:auto 0 0;height:15px;
+ background:repeating-linear-gradient(90deg,#b9a9f3 0 8px,#c2b3fa 8px 16px,transparent 16px 24px);
+ clip-path:polygon(0 70%,18% 70%,18% 48%,38% 48%,38% 70%,58% 70%,58% 23%,76% 23%,76% 48%,90% 48%,90% 0,100% 0,100% 100%,0 100%);
+}
+.list{position:relative;box-shadow:3px 3px var(--px-shadow)}
+.list .record:nth-child(even){background:#f8f0e5}
+.list .record:focus-within{background:#e7ddff}
+.search{background:#fff9ec}
+footer{
+ background-color:#cfc4ff;
+ background-image:linear-gradient(90deg,#bdadf2 25%,transparent 25% 75%,#bdadf2 75%);
+ background-size:16px 3px;background-repeat:repeat-x;
+}
+dialog{border-top:6px solid #6653bd}
+#batchToggle{font-size:12px;padding:3px 8px}
+#batchActions{margin-bottom:8px}#batchActions[hidden]{display:none}
+#batchActions button{font-size:12px;padding:3px 7px}
+.batch-check{display:grid;place-items:center;min-width:44px;min-height:48px;cursor:pointer}
+.batch-check input{width:20px;height:20px;min-height:0;margin:0}
+.list .record.selected{background:#ded3ff}
+#sheetTitle{min-width:0;overflow-wrap:anywhere}
+#sheet>.head{position:sticky;top:-18px;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;background:var(--card);padding:8px 1px;margin-top:-8px}
+#sheetTitle{line-height:1.3}
+#close{grid-column:2;grid-row:1;white-space:nowrap}
+.android-app main{padding-top:8px}
+.android-app header{display:none}
+.android-app header.storage-error{display:flex}
+#content .history-group{margin:0 3px 3px 0;border:2px solid var(--line);padding:0 7px;background:var(--card);box-shadow:3px 3px var(--px-shadow)}
+#content .history-group>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:9px 2px;min-height:42px;cursor:pointer;font-weight:800;overflow-wrap:anywhere}
+#content .history-group>summary::-webkit-details-marker{display:none}
+#content .history-group>summary:before{content:"";width:10px;height:10px;flex:none;background:var(--line);clip-path:polygon(0 0,33% 0,33% 20%,66% 20%,66% 40%,100% 40%,100% 60%,66% 60%,66% 80%,33% 80%,33% 100%,0 100%)}
+#content .history-group[open]>summary:before{transform:rotate(90deg)}
+#content .history-group[open]>summary{border-bottom:1px dashed #a797c8;margin-bottom:7px}
+#content .history-group>.fields{margin:0 0 8px;gap:6px}
+#content .history-group .history-group{background:#eae5ff;box-shadow:2px 2px #a59acb}
+#content .history-group .record{box-shadow:none;border:1px solid #8d7eb4;padding:5px 6px}
+#content .history-group .record button{font-size:12px;padding:4px 7px}
+#content .history-entry{padding:7px 4px;border-bottom:1px dashed #ac9acb;overflow-wrap:anywhere}
+#tagFilter{font-size:12px;padding:3px 8px}
+#tagFilter[aria-pressed=true]{background:var(--mint)}
+.tag-picks{display:flex;flex-wrap:wrap;gap:7px}
+.tag-picks button[aria-pressed=true]{background:var(--mint)}
+.history-search{margin-bottom:8px}
+.vault-summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;margin:0 3px 11px 0;padding:8px 10px;background:#2d2343;color:#f7edff;border:2px solid #221a35;box-shadow:3px 3px #a795c3}
+.vault-summary .pixel-art{width:32px;height:32px}
+.vault-summary article{display:grid;min-width:0;gap:1px}
+.vault-summary strong{font:800 22px/1 ui-monospace,monospace;color:#c9f1d9;font-variant-numeric:tabular-nums}
+.vault-summary small{color:#eee1fa;font-size:11px}
+.vault-summary article:last-child{border-left:1px dashed #8f7ba9;padding-left:10px}
+.list .record:nth-child(even){background:#fbf5ff}
+.search{background:#fffaf5}
+</style>
+<main>
+<header><div><h1>密码本</h1><small id="privacyLabel">离线演示 · 使用虚拟账号体验</small></div></header>
+<section class="vault-summary" aria-label="记录统计"><canvas class="pixel-art" id="pixelLock" width="16" height="16" aria-hidden="true"></canvas><article><strong id="vaultCount">0</strong><small>已保存记录</small></article><article><strong id="categoryCount">0</strong><small>使用中的分类</small></article></section>
+<section aria-labelledby="listTitle">
+<div class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜账号、应用或标签" aria-label="搜索账号"><button id="clearSearch" hidden>清除</button></div>
+<nav class="rail" id="categories" aria-label="账号分类"></nav>
+<div class="head"><h2 id="listTitle">全部账号</h2><div class="actions"><small id="count" aria-live="polite"></small><button id="tagFilter" type="button">标签</button><button id="batchToggle" type="button">批量管理</button></div></div>
+<div class="actions" id="batchActions" hidden></div>
+<div class="list" id="list"></div>
+</section></main>
+<footer><button id="history">最近记录</button><button id="transfer">导入 / 备份</button><button id="add" class="primary">＋ 新增账号</button></footer>
+<dialog id="sheet" aria-labelledby="sheetTitle"><div class="head"><h2 id="sheetTitle"></h2><button id="close">关闭</button></div><div id="content"></div><p class="error" id="error" role="status"></p></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<script>
+const $=id=>document.getElementById(id);
+const seed=[
+ {name:'米家',account:'home@example.test',password:'Demo-House-01',category:'生活',tags:'家居',url:'',note:'演示账号',pinned:true},
+ {name:'工作邮箱',account:'team@example.test',password:'Demo-Mail-02',category:'工作',tags:'邮箱, 公司',url:'',note:'演示账号'},
+ {name:'校园服务',account:'student-demo',password:'Demo-School-03',category:'学习',tags:'校园',url:'',note:''},
+ {name:'工作邮箱安全中心',account:'',password:'',category:'工作',tags:'安全验证',url:'https://security.example.test',note:'示例：验证邮箱与恢复方式。',type:'verification',related:[2]}
+];
+const fields=['name','account','password','category','tags','url','note'];
+const headings=['名称','账号','密码','分类','标签','网址','备注'];
+const defaults=['生活','工作','学习','网址','未分类'];
+const types={login:'登录账号',verification:'验证资料',qr:'二维码'};
+const now=()=>new Date().toISOString();
+let records=seed.map((row,i)=>({...row,id:i+1,type:row.type??'login',createdAt:now(),updatedAt:now(),related:row.related??[]})), nextId=seed.length+1, category='', toastTimer;
+const qrPattern=/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/;
+const dateText=value=>value?new Date(value).toLocaleString('zh-CN',{hour12:false}):'—';
+const labelFor=row=>row.type==='qr'?'二维码内容':row.type==='verification'?'验证资料':'密码';
+function recordTitle(row){return row.name||row.url||'未命名记录'}
+function isWebsiteName(name,url){
+ const plain=value=>value.trim().toLowerCase().replace(/\/$/,'');
+ if(!name||!url)return false;
+ if(plain(name)===plain(url))return true;
+ try{return plain(name).replace(/^www[.]/,'')===new URL(url).hostname.toLowerCase().replace(/^www[.]/,'')}catch{return false}
+}
+function separateWebsiteFields(row){
+ if(row.type&&row.type!=='login')return;
+ if(isWebsiteName(row.name,row.url))row.name='';
+ if(row.url&&!row.note&&(!row.category||row.category==='未分类'))row.category='网址';
+}
+function linked(row){return records.filter(other=>other.id!==row.id&&(row.related.includes(other.id)||other.related.includes(row.id)))}
+function loginSite(row){
+ if(row.type!=='login'||!row.url)return '';
+ try{
+  const url=new URL(/^https?:\/\//i.test(row.url)?row.url:'https://'+row.url);
+  if(!['http:','https:'].includes(url.protocol)||!url.hostname)return '';
+  return url.host.toLowerCase().replace(/^www[.]/,'');
+ }catch{return ''}
+}
+function visibleLinks(row){
+ const manual=new Set(linked(row).map(other=>other.id));
+ const site=loginSite(row);
+ return records.filter(other=>other.id!==row.id&&
+  (manual.has(other.id)||(site&&other.account!==row.account&&loginSite(other)===site)));
+}
+let history=[];
+let archive={};
+const historyLifetime=30*24*60*60*1000;
+const native=globalThis.PasswordBook;
+let vaultUnavailable=false;
+let recoveredLocal=false;
+if(native){
+ document.documentElement.classList.add('android-app');
+ $('privacyLabel').textContent='离线保存';
+ try{
+  const payload=native.load();
+  if(payload===null)throw Error();
+  recoveredLocal=native.recoveredFromLocalCopy?.()===true;
+  const saved=payload?JSON.parse(payload):{records:[],history:[],nextId:1};
+  if(!Array.isArray(saved.records)||!Array.isArray(saved.history)||!Number.isSafeInteger(saved.nextId))throw Error();
+  ({records,history,nextId}=saved);
+  archive=saved.archive??{};
+  const needsUpdate=records.some(row=>row.type==='login'&&row.url&&
+   (isWebsiteName(row.name,row.url)||(!row.note&&row.category==='未分类')));
+  if(!saved.websiteFieldsSeparated&&needsUpdate){records.forEach(separateWebsiteFields);persist()}
+  else if(history.some(entry=>Date.parse(entry.time)<Date.now()-historyLifetime))persist();
+  else syncWidgetCount();
+ }catch{
+  vaultUnavailable=true;records=[];history=[];
+  $('privacyLabel').textContent='本地记录无法读取';
+  document.querySelector('header').classList.add('storage-error');
+ }
+}
+function syncWidgetCount(){
+ try{native?.updateWidgetCount?.(records.length)}catch{}
+}
+function persist(){
+ if(!native)return true;
+ if(vaultUnavailable)return false;
+ try{
+  const compacted=archiveHistory(history,archive);
+  const saved=native.save(JSON.stringify({records,history:compacted.recent,archive:compacted.archive,nextId,websiteFieldsSeparated:true}));
+  if(saved){history=compacted.recent;archive=compacted.archive;syncWidgetCount()}
+  return saved;
+ }catch{return false}
+}
+function archiveHistory(entries,existing,cutoff=Date.now()-historyLifetime){
+ const recent=[],monthly=new Map(),archive={...existing};
+ for(const entry of entries){
+  if(!(Date.parse(entry.time)<cutoff)){recent.push(entry);continue}
+  const month=new Date(entry.time).toISOString().slice(0,7);
+  if(!monthly.has(month))monthly.set(month,[]);
+  monthly.get(month).push(entry);
+ }
+ for(const [month,items] of monthly){
+  const older=archive[month];
+  archive[month]={count:items.length+(older?.count??0),
+   entries:JSON.stringify(items.concat(older?JSON.parse(older.entries):[]))};
+ }
+ return {recent,archive};
+}
+function remember(row,reason){
+ history.unshift({snapshot:structuredClone({...row,related:linked(row).map(other=>other.id)}),reason,time:now()});
+}
+const openHistoryGroups=new Set();
+function historyGroup(key,title,fill){
+ const group=node('details',undefined,'history-group');
+ const body=node('div',undefined,'fields');
+ group.append(node('summary',title),body);
+ group.open=openHistoryGroups.has(key);
+ const refresh=()=>{
+  if(!fill)return;
+  if(group.open&&!body.firstChild)fill(body);
+  if(!group.open)body.replaceChildren();
+ };
+ refresh();
+ group.ontoggle=()=>{
+  if(!group.isConnected)return;
+  if(group.open)openHistoryGroups.add(key);else openHistoryGroups.delete(key);
+  refresh();
+ };
+ return {group,body};
+}
+const historyPageSize=30;
+function historyPage(body,entries,make,page=0){
+ const start=page*historyPageSize;
+ const fragment=document.createDocumentFragment();
+ for(let index=start;index<Math.min(entries.length,start+historyPageSize);index++){
+  fragment.append(make(entries[index],index));
+ }
+ if(entries.length>historyPageSize){
+  const controls=node('div',undefined,'actions');
+  const total=Math.ceil(entries.length/historyPageSize);
+  const previous=button('上一页',()=>historyPage(body,entries,make,page-1));
+  const next=button('下一页',()=>historyPage(body,entries,make,page+1));
+  previous.disabled=page===0;next.disabled=page===total-1;
+  controls.append(previous,node('small',(page+1)+' / '+total),next);
+  fragment.append(controls);
+ }
+ body.replaceChildren(fragment);
+}
+function historyKind(entry){
+ if(entry.kind==='import')return '批量导入';
+ if(entry.reason==='新增账号')return '手动新增';
+ if(entry.reason?.includes('删除'))return '删除';
+ return '修改与恢复';
+}
+function historyCard(entry,archiveEdit){
+ const {snapshot,reason,time}=entry;
+ const card=node('article',undefined,'record'),lines=node('div');
+ const when=new Date(time).toLocaleTimeString('zh-CN',{hour12:false});
+ if(entry.kind==='import'){
+  lines.append(node('b',entry.count+' 条'+(entry.undone?' · 已撤销':'')),node('small',when));
+  card.append(lines,button('查看导入',()=>showImportHistory(entry,archiveEdit)));
+ }else{
+  lines.append(node('b',recordTitle(snapshot)),node('small',when+' / '+reason));
+  card.append(lines,button('查看版本',()=>showHistoryEntry(entry,archiveEdit)));
+ }
+ return card;
+}
+let historyQuery='';
+function showHistory(){
+ if(native&&history.some(entry=>Date.parse(entry.time)<Date.now()-historyLifetime))persist();
+ const search=node('input',undefined,'history-search'),box=node('div',undefined,'fields');
+ search.type='search';search.placeholder='搜历史中的名称或网址';search.setAttribute('aria-label','搜索最近记录');
+ search.value=historyQuery;
+ function update(){
+  historyQuery=search.value;
+  const query=historyQuery.trim().toLowerCase();
+  const matches=row=>row&&[row.name,row.url].some(value=>value?.toLowerCase().includes(query));
+  const days=new Map();
+  box.replaceChildren();
+  for(const entry of history){
+   if(query&&!(entry.kind==='import'?entry.changes.some(({before,after})=>matches(before)||matches(after)):matches(entry.snapshot)))continue;
+   const day=new Date(entry.time).toLocaleDateString('zh-CN');
+   if(!days.has(day))days.set(day,[]);
+   days.get(day).push(entry);
+  }
+  if(!days.size)box.append(node('p',history.length?'没有匹配的历史记录。':'暂无新增、导入或修改记录。','empty'));
+  for(const [day,entries] of days){
+   const date=historyGroup(query?'搜索 / '+day:day,day+' · '+entries.length+' 条');
+   if(query)date.group.open=true;
+   for(const kind of ['批量导入','手动新增','修改与恢复','删除']){
+    const items=entries.filter(entry=>historyKind(entry)===kind);
+    if(!items.length)continue;
+    const key=day+' / '+kind;
+    const section=historyGroup(query?'搜索 / '+key:key,kind+' · '+items.length+(kind==='批量导入'?' 批':' 条'),
+     body=>historyPage(body,items,entry=>historyCard(entry)));
+    if(query)section.group.open=true;
+    date.body.append(section.group);
+   }
+   box.append(date.group);
+  }
+ }
+ search.oninput=update;
+ update();
+ launch('最近记录',[search,box,button('查看历史归档',showArchive)]);
+}
+function showArchive(){
+ const list=node('div',undefined,'fields');
+ for(const month of Object.keys(archive).sort().reverse()){
+  list.append(button(month+' · '+archive[month].count+' 条',()=>showArchiveMonth(month)));
+ }
+ if(!list.children.length)list.append(node('p','暂无超过 30 天的记录。','empty'));
+ launch('历史归档',[list,button('返回最近记录',showHistory)]);
+}
+function showArchiveMonth(month,page=0){
+ const monthData=archive[month];
+ if(!monthData){showArchive();return}
+ const items=JSON.parse(monthData.entries);
+ const list=node('div',undefined,'fields');
+ historyPage(list,items,(entry,index)=>{
+  const update=keep=>{
+   if(!keep)items.splice(index,1);
+   if(items.length)archive[month]={count:items.length,entries:JSON.stringify(items)};
+   else delete archive[month];
+  };
+  const row=node('div',undefined,'fields');
+  row.append(node('small',dateText(entry.time)),historyCard(entry,{update,back:()=>showArchiveMonth(month,Math.floor(index/historyPageSize))}));
+  return row;
+ },Math.min(page,Math.max(0,Math.ceil(items.length/historyPageSize)-1)));
+ launch(month+' 历史归档',[list,button('返回归档月份',showArchive)]);
+}
+function rememberImport(before,count,importedIds){
+ const saved=new Map(before.map(row=>[row.id,row]));
+ const changes=[];
+ for(const row of records){
+  const previous=saved.get(row.id);
+  if(JSON.stringify(previous)===JSON.stringify(row))continue;
+  changes.push({before:previous??null,after:structuredClone(row)});
+ }
+ const entry={kind:'import',time:now(),count,importedIds,changes,undone:false};
+ history.unshift(entry);
+ return entry;
+}
+function showImportHistory(entry,archiveEdit){
+ const box=node('div',undefined,'fields');
+ box.append(node('p',dateText(entry.time)+(entry.undone?' / 已撤销':''),'muted'));
+ const imported=new Set(entry.importedIds);
+ const items=entry.changes.filter(change=>imported.has(change.after.id));
+ for(const [label,rows] of [
+  ['新增账号',items.filter(change=>!change.before)],
+  ['覆盖账号',items.filter(change=>change.before)]
+ ]){
+  if(!rows.length)continue;
+  const section=historyGroup(entry.time+' / '+label,label+' · '+rows.length+' 条');
+  for(const {after} of rows){
+   const item=node('div',undefined,'history-entry');
+   item.append(node('b',recordTitle(after)));
+   if(after.name&&after.url)item.append(node('p',after.url,'detailsValue muted'));
+   section.body.append(item);
+  }
+  box.append(section.group);
+ }
+ const actions=node('div',undefined,'actions');
+ actions.append(button('返回',archiveEdit?.back??showHistory));
+ if(!entry.undone)actions.append(button('撤销本次导入',()=>undoImport(entry,archiveEdit),'primary'));
+ launch('批量导入 '+entry.count+' 条',[box,actions]);
+}
+function undoImport(entry,archiveEdit){
+ if(entry.undone)return;
+ if(!confirm('撤销这批导入？此后又修改过的记录会保留。'))return;
+ const current=new Map(records.map(row=>[row.id,row]));
+ const imported=new Set(entry.importedIds);
+ const remove=new Set();
+ let affected=0,skipped=0;
+ for(const {before,after} of entry.changes){
+  const row=current.get(after.id);
+  if(!row||JSON.stringify(row)!==JSON.stringify(after)){
+   if(imported.has(after.id))skipped++;
+   continue;
+  }
+  if(before)Object.assign(row,structuredClone(before));
+  else remove.add(row.id);
+  if(imported.has(after.id))affected++;
+ }
+ records=records.filter(row=>!remove.has(row.id));
+ for(const row of records)row.related=row.related.filter(id=>!remove.has(id));
+ entry.undone=true;
+ archiveEdit?.update(true);
+ category='';$('search').value='';
+ finish('已撤销 '+affected+' 条'+(skipped?'，保留 '+skipped+' 条已变更记录':''));
+}
+function showHistoryEntry(entry,archiveEdit){
+ const {snapshot,reason,time}=entry;
+ const box=node('div',undefined,'fields');
+ box.append(node('p',reason+' / '+dateText(time),'muted'));
+ for(const value of [snapshot.account,snapshot.url,snapshot.note])if(value)box.append(node('p',value,'detailsValue'));
+ const actions=node('div',undefined,'actions');
+ if(snapshot.password||snapshot.qrImage){
+  const secret=node('div','••••••••','detailsValue');box.append(secret);
+  let shown=false;
+  const reveal=button('显示'+labelFor(snapshot),()=>{
+   shown=!shown;secret.textContent=shown?snapshot.password:'••••••••';
+   if(shown&&snapshot.qrImage){const qr=node('img',undefined,'qr-image');qr.alt='旧版二维码';qr.src=snapshot.qrImage;secret.append(qr)}
+   reveal.textContent=(shown?'隐藏':'显示')+labelFor(snapshot);
+  });
+  actions.append(reveal);
+ }
+ actions.append(button('返回',archiveEdit?.back??showHistory),button('恢复此版本',()=>{
+  const current=records.find(row=>row.id===snapshot.id);
+  if(current)remember(current,'恢复前版本');
+  const restored=current??{id:snapshot.id,related:[]};
+  const {related,...data}=structuredClone(snapshot);
+  Object.assign(restored,data,{updatedAt:now()});
+  if(!current)records.push(restored);
+  setLinks(restored,related);
+  if(archiveEdit)archiveEdit.update(false);
+  else history=history.filter(item=>item!==entry);
+  category='';$('search').value='';finish('已恢复 '+recordTitle(restored));
+ },'primary'));
+ launch(recordTitle(snapshot),[box,actions]);
+}
+function setLinks(row,ids){
+ const old=new Set(linked(row).map(other=>other.id));
+ const desired=new Set(ids.filter(id=>id!==row.id&&records.some(other=>other.id===id)));
+ row.related=[...desired];
+ for(const other of records){
+  if(other===row||old.has(other.id)===desired.has(other.id))continue;
+  other.related=desired.has(other.id)?[...new Set([...other.related,row.id])]:other.related.filter(id=>id!==row.id);
+  other.updatedAt=now();
+ }
+}
+
+function notify(message){
+ $('toast').textContent=message;$('toast').hidden=false;clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>$('toast').hidden=true,2300);
+}
+function node(tag,text,cls){
+ const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;
+ return el;
+}
+function button(text,handler,cls){
+ const el=node('button',text,cls);el.type='button';el.onclick=handler;return el;
+}
+const pixelColors={d:'#302451',p:'#7b68d8',l:'#b4a6ff',m:'#c9f2df',w:'#fff9ec',y:'#ffd66d',g:'#6653bd'};
+const pixelLock=[
+ '...........y....','..y.......yyy...','.yyy..dddd.y....','..y..dllllld....',
+ '....dlldddlld...','....dld...dld...','....dld...dld.y.','...ddddddddddyyy',
+ '..dmmmmmmmmmmddy','..dmwwmmmmmmmd..','..dmmmpddpmmmd..','..dmmmpddpmmmd..',
+ '..dmmmmdmmmmmd..','..dmmmmmmmmmgd..','...dddddddddd...','.....pppppp.....'
+];
+const smallIcons=[
+ ['...dd...','..dwwd..','.dwwwwd.','dwwwwwwd','dwwddwwd','dwddddwd','dwwddwwd','dddddddd'],
+ ['........','dddddddd','dwwwwwwd','dwdwwdwd','dwwddwwd','dwwwwwwd','dddddddd','........'],
+ ['........','dddddddd','dwwwwwwd','dwddddwd','dwwwwwwd','dwwdwwwd','dddddddd','........']
+];
+function paint(canvas,rows){
+ const ctx=canvas.getContext('2d');
+ for(const [y,row] of rows.entries())for(const [x,key] of [...row].entries()){
+  if(!pixelColors[key])continue;
+  ctx.fillStyle=pixelColors[key];ctx.fillRect(x,y,1,1);
+ }
+}
+paint($('pixelLock'),pixelLock);
+const recordIcons=smallIcons.map(rows=>{
+ const canvas=node('canvas');
+ canvas.width=canvas.height=8;
+ paint(canvas,rows);
+ return canvas;
+});
+let batchMode=false;
+const batchSelected=new Set();
+function selectedRecords(){return records.filter(row=>batchSelected.has(row.id))}
+function updateBatch(rows){
+ $('batchToggle').textContent=batchMode?'退出批量':'批量管理';
+ $('batchToggle').setAttribute('aria-pressed',batchMode);
+ const bar=$('batchActions');
+ bar.hidden=!batchMode;bar.replaceChildren();
+ if(!batchMode)return;
+ const selected=selectedRecords();
+ const allVisible=rows.length>0&&rows.every(row=>batchSelected.has(row.id));
+ const selectAll=button(allVisible?'取消本页全选':'全选当前结果',()=>{
+  for(const row of rows){if(allVisible)batchSelected.delete(row.id);else batchSelected.add(row.id)}
+  render();
+ });
+ selectAll.disabled=!rows.length;
+ const categorize=button('统一归类',()=>batchCategory(selected));
+ const exportSelected=button('导出选中',()=>exporter(selected));
+ const remove=button('批量删除',()=>{
+  if(!confirm('删除选中的 '+selected.length+' 条记录？可在最近记录中恢复。'))return;
+  selected.forEach(row=>remember(row,'批量删除'));
+  selected.forEach(row=>setLinks(row,[]));
+  records=records.filter(row=>!batchSelected.has(row.id));
+  batchSelected.clear();batchMode=false;
+  finish('已删除 '+selected.length+' 条');
+ });
+ categorize.disabled=remove.disabled=exportSelected.disabled=!selected.length;
+ bar.append(node('small','已选 '+selected.length+' 条'),selectAll,categorize,remove,exportSelected);
+}
+function batchCategory(selected){
+ const box=node('div',undefined,'fields'),input=node('input'),tags=node('input'),suggestions=node('datalist');
+ input.placeholder='请选择或输入分类';
+ tags.placeholder='例如：常用，工作，邮箱';input.setAttribute('list','batchCategories');
+ suggestions.id='batchCategories';
+ for(const name of new Set([...defaults,...records.map(row=>row.category)])){
+  const option=node('option');option.value=name;suggestions.append(option);
+ }
+ box.append(labeled('统一分类（选填）',input),labeled('添加标签（逗号分隔）',tags),suggestions);
+ const save=button('确认归类',()=>{
+  const value=input.value.trim();
+  const added=mergeTags(tags.value);
+  if(!value&&!added){$('error').textContent='请填写分类或标签。';return}
+  let changed=0;
+  for(const row of selected){
+   const nextTags=added?mergeTags(row.tags,added):row.tags;
+   if((!value||row.category===value)&&row.tags===nextTags)continue;
+   remember(row,'批量整理前');
+   if(value)row.category=value;
+   row.tags=nextTags;row.updatedAt=now();changed++;
+  }
+  batchSelected.clear();batchMode=false;
+  if(value){category=value;$('search').value=''}
+  finish('已更新 '+changed+' 条');
+ },'primary');
+ launch('统一归类',[box,save]);
+}
+$('batchToggle').onclick=()=>{
+ batchMode=!batchMode;batchSelected.clear();render();
+};
+const activeTags=new Set();
+function splitTags(value){return value.split(/[,，]/).map(tag=>tag.trim()).filter(Boolean)}
+function showTagFilter(){
+ const picks=node('div',undefined,'tag-picks'),chosen=new Set(activeTags);
+ const available=[...new Set(records.flatMap(row=>splitTags(row.tags)))].sort((a,b)=>a.localeCompare(b,'zh-CN'));
+ if(!available.length)picks.append(node('p','暂无可筛选标签。','muted'));
+ for(const tag of available){
+  const toggle=button(tag,()=>{
+   if(chosen.has(tag))chosen.delete(tag);else chosen.add(tag);
+   toggle.setAttribute('aria-pressed',chosen.has(tag));
+  });
+  toggle.setAttribute('aria-pressed',chosen.has(tag));
+  picks.append(toggle);
+ }
+ const actions=node('div',undefined,'actions');
+ const applyTags=values=>{
+  activeTags.clear();for(const value of values)activeTags.add(value);
+  $('sheet').close();render();
+ };
+ actions.append(button('清除筛选',()=>applyTags([])),button('应用筛选',()=>applyTags(chosen),'primary'));
+ launch('标签筛选',[picks,actions]);
+}
+$('tagFilter').onclick=showTagFilter;
+function matchingGroups(rows,query){
+ const matches=row=>[row.name,row.account,row.url,row.tags,row.category].some(value=>value.toLowerCase().includes(query));
+ const sites=new Map();
+ for(const row of rows){
+  const site=loginSite(row);
+  if(!site)continue;
+  if(!sites.has(site))sites.set(site,[]);
+  sites.get(site).push(row);
+ }
+ const byId=new Map();
+ for(const [site,members] of sites){
+  if(new Set(members.map(row=>row.account)).size<2)continue;
+  if(!site.includes(query)&&!members.some(row=>[row.name,row.url].some(value=>value.toLowerCase().includes(query))))continue;
+  for(const row of members)byId.set(row.id,site);
+ }
+ return {rows:rows.filter(row=>matches(row)||byId.has(row.id)),byId};
+}
+const recordPageSize=80;
+let recordPage=0,recordPageFilter='';
+function render(){
+ $('vaultCount').textContent=vaultUnavailable?'—':records.length;
+ $('categoryCount').textContent=vaultUnavailable?'—':new Set(records.map(row=>row.category)).size;
+ const cats=[...new Set([...defaults,...records.map(row=>row.category)])];
+ $('categories').replaceChildren();
+ for(const label of ['',...cats]){
+  const control=button(label||'全部',()=>{category=label;render()});
+  control.setAttribute('aria-pressed',category===label);$('categories').append(control);
+ }
+ const knownTags=new Set(records.flatMap(row=>splitTags(row.tags)));
+ for(const tag of activeTags)if(!knownTags.has(tag))activeTags.delete(tag);
+ $('tagFilter').textContent=activeTags.size?'标签 '+activeTags.size:'标签';
+ $('tagFilter').setAttribute('aria-pressed',Boolean(activeTags.size));
+ const query=$('search').value.trim().toLowerCase();
+ $('clearSearch').hidden=!$('search').value;
+ const eligible=records.filter(row=>(!category||row.category===category)&&
+ [...activeTags].every(tag=>splitTags(row.tags).includes(tag)));
+ eligible.sort((a,b)=>Number(!!b.pinned)-Number(!!a.pinned)||a.name.localeCompare(b.name,'zh'));
+ const {rows,byId}=query?matchingGroups(eligible,query):{rows:eligible,byId:new Map()};
+ const filter=JSON.stringify([query,category,[...activeTags]]);
+ if(filter!==recordPageFilter){recordPageFilter=filter;recordPage=0}
+ const pageCount=Math.max(1,Math.ceil(rows.length/recordPageSize));
+ recordPage=Math.min(recordPage,pageCount-1);
+ const start=recordPage*recordPageSize;
+ $('listTitle').textContent=category||'全部账号';$('count').textContent=rows.length+' 条';
+ updateBatch(rows);
+ const list=document.createDocumentFragment();
+ if(!rows.length)list.append(node('p',query?'找不到匹配记录，试试换个关键词。':'这里还没有账号，点「快速新增」。','empty'));
+ const groups=new Map();
+ for(const row of rows.slice(start,start+recordPageSize)){
+  const site=byId.get(row.id);
+  let container=list;
+  if(site){
+   if(!groups.has(site)){
+    const group=node('section',undefined,'site-group');
+    group.append(node('h3',site));
+    list.append(group);
+    groups.set(site,group);
+   }
+   container=groups.get(site);
+  }
+  const card=node('article',undefined,'record');
+  const lines=node('div');lines.append(node('b',recordTitle(row)));
+  if(site&&row.account)lines.append(node('div',row.account,'record-meta'));
+  const toggle=()=>{
+   if(batchSelected.has(row.id))batchSelected.delete(row.id);else batchSelected.add(row.id);
+   render();
+  };
+  const open=button('',()=>batchMode?toggle():details(row),'open-record');
+  const tile=node('span',undefined,'tile');tile.setAttribute('aria-hidden','true');
+  const icon=node('canvas');icon.width=icon.height=8;
+  icon.getContext('2d').drawImage(recordIcons[(row.id-1)%recordIcons.length],0,0);
+  tile.append(icon);
+  open.append(tile,lines);open.setAttribute('aria-label','查看 '+recordTitle(row));
+  const credentialLabel=row.type==='login'?'账号和密码':labelFor(row);
+  const quick=row.password?button('复制',()=>{
+   const value=row.type==='login'?[row.account,row.password].join('\n'):row.password;
+   copy(value);
+  },'copy-quick'):button('查看',()=>details(row),'copy-quick');
+  quick.setAttribute('aria-label',row.password?'复制 '+recordTitle(row)+' 的'+credentialLabel:'查看 '+recordTitle(row));
+  if(batchMode){
+   const checkbox=node('input');checkbox.type='checkbox';checkbox.checked=batchSelected.has(row.id);
+   checkbox.setAttribute('aria-label','选择 '+recordTitle(row));checkbox.onchange=toggle;
+   const check=node('label',undefined,'batch-check');check.append(checkbox);
+   card.classList.toggle('selected',checkbox.checked);card.append(check,open);
+  }else card.append(open,quick);
+  container.append(card);
+ }
+ if(pageCount>1){
+  const pages=node('div',undefined,'actions');
+  const previous=button('上一页',()=>{recordPage--;render();$('listTitle').scrollIntoView({block:'nearest'})});
+  const next=button('下一页',()=>{recordPage++;render();$('listTitle').scrollIntoView({block:'nearest'})});
+  previous.disabled=recordPage===0;next.disabled=recordPage===pageCount-1;
+  pages.append(previous,node('small',(recordPage+1)+' / '+pageCount),next);
+  list.append(pages);
+ }
+ $('list').replaceChildren(list);
+}
+function launch(title,children){
+ $('sheetTitle').textContent=title;$('error').textContent='';$('content').replaceChildren(...children);
+ if(!$('sheet').open)$('sheet').showModal();
+}
+function finish(message){const saved=persist();$('sheet').close();render();notify(saved?message:'本次更改未写入手机')}
+async function copy(value){
+ try{if(native)native.copy(value);else await navigator.clipboard.writeText(value);if($('sheet').open)$('error').textContent='已复制';else notify('已复制')}
+ catch{if($('sheet').open)$('error').textContent='无法复制，可显示后手动复制。';else notify('无法复制，请打开详情手动复制')}
+}
+function details(row){
+ const fieldsBox=node('div',undefined,'fields');
+ if(row.url)fieldsBox.append(node('p','网址　'+row.url,'detailsValue'));
+ if(row.account)fieldsBox.append(node('div','账号　'+row.account,'detailsValue'));
+ const secret=node('div',labelFor(row)+'　••••••••','detailsValue');
+ const hasSecret=Boolean(row.password||row.qrImage);
+ if(hasSecret)fieldsBox.append(secret);
+ fieldsBox.append(node('p',types[row.type]+' / '+row.category+(row.tags?' / '+row.tags:''),'muted'));
+ if(row.note)fieldsBox.append(node('p',row.note,'detailsValue'));
+ const timestamps=node('div',undefined,'timestamps');
+ timestamps.append(node('small','录入 '+dateText(row.createdAt)),node('small','更新 '+dateText(row.updatedAt)));
+ fieldsBox.append(timestamps);
+ const related=visibleLinks(row);
+ if(related.length){
+  const group=node('div',undefined,'related');group.append(node('h2','关联记录'));
+  const ids=new Set([row.id,...related.map(other=>other.id)]);
+  for(const other of records.filter(other=>ids.has(other.id))){
+   const current=other.id===row.id;
+   const label=types[other.type]+' · '+recordTitle(other)+(other.account?' · '+other.account:'');
+   const control=button(label,()=>{if(!current)details(other)},current?'primary':'');
+   if(current)control.setAttribute('aria-current','true');
+   group.append(control);
+  }
+  fieldsBox.append(group);
+ }
+ const actions=node('div',undefined,'actions');
+ let visible=false;
+ const reveal=button('显示'+labelFor(row),()=>{
+  visible=!visible;secret.textContent=labelFor(row)+'　'+(visible?row.password:'••••••••');
+  if(visible&&row.qrImage){
+   const qr=node('img',undefined,'qr-image');qr.alt='保存的二维码';qr.src=row.qrImage;secret.append(qr);
+  }
+  reveal.textContent=(visible?'隐藏':'显示')+labelFor(row);
+ });
+ if(hasSecret)actions.append(reveal);
+ if(row.account)actions.append(button('复制账号',()=>copy(row.account)));
+ if(row.password)actions.append(button('复制'+labelFor(row),()=>copy(row.password),'primary'));
+ if(row.url)actions.append(button('复制网址',()=>copy(row.url)));
+ actions.append(button('编辑 / 关联',()=>editor(row)),
+ button(row.pinned?'取消置顶':'置顶',()=>{row.pinned=!row.pinned;row.updatedAt=now();const saved=persist();render();details(row);$('error').textContent=saved?(row.pinned?'已置顶':'已取消置顶'):'本次更改未写入手机'}),
+ button('删除',()=>{if(confirm('删除「'+recordTitle(row)+'」？可在最近记录中恢复。')){remember(row,'已删除');setLinks(row,[]);records=records.filter(r=>r.id!==row.id);finish('已删除')}}));
+ launch(recordTitle(row),[fieldsBox,actions]);
+}
+function labeled(text,input){const label=node('label',text);label.append(input);return label}
+function editor(row){
+ const form=node('form');const box=node('div',undefined,'fields');const inputs={};
+ const extra=node('details');extra.append(node('summary','标签和备注'));
+ const type=node('select');
+ for(const [value,label] of Object.entries(types)){const option=node('option',label);option.value=value;type.append(option)}
+ type.value=row?.type??'login';box.append(labeled('记录类型',type));
+ const upload=node('input');upload.type='file';upload.accept='image/png,image/jpeg,image/webp';
+ const uploadLabel=labeled('二维码图片',upload);
+ const relation=node('details',undefined,'link-options');relation.append(node('summary','关联其他记录'));
+ const selected=new Set(row?linked(row).map(other=>other.id):[]);
+ for(const other of records.filter(r=>r!==row)){
+  const input=node('input');input.type='checkbox';input.checked=selected.has(other.id);
+  input.onchange=()=>{if(input.checked)selected.add(other.id);else selected.delete(other.id)};
+  const opt=node('label');opt.append(input,document.createTextNode(recordTitle(other)+' · '+types[other.type]));relation.append(opt);
+ }
+ for(const key of ['name','url','account','password','category','tags','note']){
+  const input=node(key==='note'?'textarea':'input');inputs[key]=input;
+  input.value=row?.[key]??(key==='category'?category:'');if(key==='name')input.placeholder='有网址时可留空';
+  if(key==='url')input.inputMode='url';
+  if(key==='password')input.type='password';
+  input.autocomplete='off';
+  if(key==='category'){
+   input.placeholder='未分类';input.setAttribute('list','categorySuggestions');
+  }
+  const label=labeled(headings[fields.indexOf(key)],input);
+  if(key==='account'||key==='password'){
+   const inline=node('span',undefined,'inline');
+   inline.append(input,button('粘贴',async()=>{try{input.value=native?native.paste():await navigator.clipboard.readText()}catch{$('error').textContent='请长按输入框，使用系统粘贴。'}}));
+   label.append(inline);
+  }
+  (['tags','note'].includes(key)?extra:box).append(label);
+ }
+ const categories=node('datalist');categories.id='categorySuggestions';
+ for(const name of new Set([...defaults,...records.map(r=>r.category)])){const option=node('option');option.value=name;categories.append(option)}
+ box.append(uploadLabel,extra,categories,relation);
+ function showType(){
+  const login=type.value==='login';
+  inputs.password.required=login;
+  inputs.password.closest('label').firstChild.textContent=labelFor({type:type.value});
+  uploadLabel.hidden=type.value!=='qr';uploadLabel.style.display=uploadLabel.hidden?'none':'';
+  if(type.value==='verification')extra.open=true;
+ }
+ type.onchange=showType;showType();
+
+ const save=node('button','保存账号','primary wide');save.type='submit';form.append(box,save);
+ form.onsubmit=async e=>{
+  e.preventDefault();
+  const data=Object.fromEntries(fields.map(key=>[key,key==='password'?inputs[key].value:inputs[key].value.trim()]));
+  data.type=type.value;data.category||='未分类';data.updatedAt=now();
+  data.qrImage=data.type==='qr'?row?.qrImage??'':'';
+  save.disabled=true;
+  try{
+   const image=upload.files[0];
+   if(image&&data.type==='qr'){
+    if(image.size>1024*1024)throw Error('二维码图片限 1 MB。');
+    data.qrImage=await new Promise((resolve,reject)=>{
+     const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(Error('无法读取图片。'));reader.readAsDataURL(image);
+    });
+    if(!qrPattern.test(data.qrImage))throw Error('请选择 PNG、JPG 或 WebP 图片。');
+   }
+   validate(data,'');
+   if(row){
+    const changed=[...fields,'type','qrImage'].some(key=>(row[key]??'')!==(data[key]??''));
+    const oldLinks=linked(row);
+    if(!changed&&oldLinks.length===selected.size&&oldLinks.every(other=>selected.has(other.id))){
+     finish('没有修改');return;
+    }
+    remember(row,'修改前');
+   }
+   const result=row??{id:nextId++,createdAt:data.updatedAt,related:[]};
+   Object.assign(result,data);
+   if(!row)records.unshift(result);
+   setLinks(result,[...selected]);
+   if(!row)remember(result,'新增账号');
+   if(category&&category!==data.category)category=data.category;
+   $('search').value='';finish('记录已保存');
+  }catch(error){$('error').textContent=error.message}finally{save.disabled=false}
+ };
+ launch(row?'编辑账号':'快速新增',[form]);
+}
+function csvSiteTags(url){
+ try{
+  const u=new URL(url);
+  if(u.protocol==='android:')return u.hostname?['应用',u.hostname]:['应用'];
+  if(!['http:','https:'].includes(u.protocol)||!u.hostname)return [];
+  const host=u.hostname.toLowerCase().replace(/^www[.]/,'');
+  const groups={
+   '谷歌':['google.com','gmail.com','youtube.com'],
+   '邮箱':['outlook.com','hotmail.com','mail.google.com'],
+   '开发':['github.com','gitlab.com','stackoverflow.com'],
+   '购物':['taobao.com','tmall.com','jd.com','amazon.com'],
+   '社交':['qq.com','weibo.com','xiaohongshu.com'],
+   '视频':['youtube.com','bilibili.com']
+  };
+  return [host,...Object.entries(groups).filter(([,domains])=>domains.some(d=>host===d||host.endsWith('.'+d))).map(([tag])=>tag)];
+ }catch{return []}
+}
+function mergeTags(...values){
+ return [...new Set(values.flatMap(value=>value.split(/[,，]/)).map(tag=>tag.trim()).filter(Boolean))].join(', ');
+}
+function parseTable(raw,autoTags=true){
+ const source=raw.replace(/^\uFEFF/,'');
+ const sep=source.split(/\r?\n/,1)[0].includes('\t')?'\t':',';
+ const rows=[];let cells=[],value='',quoted=false;
+ for(let i=0;i<source.length;i++){
+  const c=source[i];
+  if(c==='"'){
+   if(quoted&&source[i+1]==='"'){value+='"';i++;continue}
+   if(quoted||!value){quoted=!quoted;continue}
+  }
+  if(!quoted&&(c===sep||c==='\n'||c==='\r')){
+   cells.push(value);value='';
+   if(c!==sep){rows.push(cells);cells=[];if(c==='\r'&&source[i+1]==='\n')i++}
+  }else value+=c;
+ }
+ if(quoted)throw Error('表格有未闭合的引号。');
+ if(cells.length||value)rows.push([...cells,value]);
+ const nonempty=rows.filter(row=>row.some(cell=>cell.trim()));
+ const head=nonempty[0]?.map(cell=>cell.trim().toLowerCase())??[];
+ const aliases={name:['title','display name','网站名称'],account:['username','user','login','用户名'],url:['website','origin','网站','网站地址'],note:['notes','注释']};
+ const index=keys=>head.findIndex(cell=>keys.includes(cell));
+ const cols=fields.map((key,i)=>index([key,headings[i],...(aliases[key]??[])]));
+ const hasHeader=cols[2]>=0&&(cols[0]>=0||cols[5]>=0);
+ const created=index(['timecreated','createdat','录入时间']),updated=index(['timepasswordchanged','updatedat','更新时间']);
+ const records=[];let skipped=0;
+ for(const row of hasHeader?nonempty.slice(1):nonempty){
+  const entry=Object.fromEntries(fields.map((key,i)=>[key,row[hasHeader?cols[i]:i]??'']));
+  separateWebsiteFields(entry);
+  if(hasHeader){entry.createdAt=row[created];entry.updatedAt=row[updated]}
+  if((!entry.name.trim()&&!entry.url.trim())||!entry.password){skipped++;continue}
+  if(autoTags)entry.tags=mergeTags(entry.tags,...csvSiteTags(entry.url));
+  records.push(entry);
+ }
+ if(!records.length)throw Error(skipped?'没有可导入的密码。请检查文件是否包含名称或网址以及密码列。':'表格中没有账号记录。');
+ return {rows:normalize(records),skipped};
+}
+function normalizeDate(value){
+ if(value===undefined||value===null||value==='')return '';
+ const source=typeof value==='string'&&/^\d{12,}$/.test(value)?Number(value):value;
+ const date=new Date(source);
+ return Number.isFinite(date.valueOf())?date.toISOString():'';
+}
+function validate(data,prefix){
+ if(!data.name&&!(data.type==='login'&&data.url))throw Error(prefix+'请填写名称，或为登录账号填写网址。');
+ if(data.type==='login'&&!data.password)throw Error(prefix+'请填写密码。');
+ if(data.type==='verification'&&!(data.password||data.url||data.note))throw Error(prefix+'请填写验证资料、网址或备注。');
+ if(data.type==='qr'&&!(data.password||data.qrImage))throw Error(prefix+'请填写二维码内容或选择图片。');
+}
+function normalize(rows){
+ if(!Array.isArray(rows)||!rows.length)throw Error('没有可导入的记录。');
+ return rows.map((row,i)=>{
+  const data=Object.fromEntries(fields.map(key=>[key,typeof row?.[key]==='string'?(key==='password'?row[key]:row[key].trim()):'']));
+  data.type=Object.hasOwn(types,row?.type)?row.type:'login';
+  data.qrImage=data.type==='qr'&&typeof row.qrImage==='string'&&qrPattern.test(row.qrImage)?row.qrImage:'';
+  validate(data,'第 '+(i+1)+' 条。');
+  data.createdAt=normalizeDate(row.createdAt)||now();
+  data.updatedAt=normalizeDate(row.updatedAt)||data.createdAt;
+  data.related=Array.isArray(row.related)?row.related.filter(Number.isSafeInteger):[];
+  if(Number.isSafeInteger(row.id))data.id=row.id;
+  return {...data,category:data.category||'未分类',pinned:row.pinned===true};
+ });
+}
+const encoder=new TextEncoder();
+function unhex(value){
+ if(typeof value!=='string'||!(/^(?:[a-f0-9]{2})+$/i.test(value)))throw Error('备份格式有误。');
+ return Uint8Array.from(value.match(/../g),pair=>parseInt(pair,16));
+}
+async function keyFor(password,salt){
+ if(!globalThis.crypto?.subtle)throw Error('此浏览器无法使用加密备份。');
+ const material=await crypto.subtle.importKey('raw',encoder.encode(password),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function unpack(raw,password){
+ const item=JSON.parse(raw);
+ if(item?.format==='pixel-vault-plain-v1')return normalize(item.records);
+ if(item?.format!=='pixel-vault-v1')throw Error('备份格式有误。');
+ if(!password)throw Error('请输入这份旧备份的密码。');
+ const salt=unhex(item.salt),iv=unhex(item.iv);
+ if(salt.length!==16||iv.length!==12)throw Error('备份格式有误。');
+ try{
+  const data=await crypto.subtle.decrypt({name:'AES-GCM',iv},await keyFor(password,salt),unhex(item.data));
+  return normalize(JSON.parse(new TextDecoder().decode(data)));
+ }catch{throw Error('备份密码不对，或文件已损坏。')}
+}
+function importKey(row){
+ return JSON.stringify([row.type,row.account,row.url,row.url?'':row.name]);
+}
+function importPlan(incoming,policy){
+ const known=new Map();
+ for(const row of records)if(!known.has(importKey(row)))known.set(importKey(row),row);
+ const statuses=[];let additions=0,duplicates=0,changed=0,skipped=0;
+ for(const row of incoming){
+  const key=importKey(row),existing=known.get(key);
+  if(!existing){known.set(key,row);additions++;statuses.push('新增');continue}
+  duplicates++;
+  const different=row.password!==existing.password;
+  if(different)changed++;
+  if(policy===0)skipped++;
+  if(policy===1)known.set(key,row);
+  statuses.push(different?'密码有变化':'重复');
+ }
+ return {statuses,additions,duplicates,changed,skipped};
+}
+function importer(){
+ const box=node('div',undefined,'fields'),file=node('input'),raw=node('textarea'),password=node('input'),policy=node('select'),target=node('input');
+ file.type='file';file.accept='.csv,.tsv,.pvault';password.type='password';password.autocomplete='off';
+ raw.placeholder='可粘贴浏览器 CSV，或名称、账号、密码、分类';
+ for(const text of ['跳过重复','覆盖重复','保留两条'])policy.append(node('option',text));
+ const methods=node('div',undefined,'methods');
+ const fileLabel=labeled('选择文件',file), rawLabel=labeled('粘贴表格',raw), passwordLabel=labeled('加密备份密码（如需）',password);
+ const autoTags=node('input');autoTags.type='checkbox';autoTags.checked=true;
+ autoTags.style.cssText='width:20px;min-height:20px;margin:0';
+ const autoLabel=node('label');autoLabel.style.cssText='display:flex;gap:8px;align-items:center';
+ autoLabel.append(autoTags,document.createTextNode('按网站自动打标签'));
+ const options=node('details');options.append(node('summary','导入选项'),labeled('重复记录',policy),labeled('统一归类（选填）',target));
+ box.append(methods,fileLabel,rawLabel,passwordLabel,autoLabel,options);
+ let method=0;
+ const preview=node('div',undefined,'preview');preview.hidden=true;
+ const apply=button('确认导入',()=>{
+  const before=structuredClone(records);
+  let imported=0;
+  const remap=new Map(),pending=[];
+  for(const row of staged){
+   const {id,related,...data}=row;
+   data.category=target.value.trim()||data.category;
+   const existing=records.find(r=>importKey(r)===importKey(data));
+   if(existing&&policy.selectedIndex===0){if(id!==undefined)remap.set(id,existing.id);continue}
+   const result=existing&&policy.selectedIndex===1?existing:{id:nextId++,related:[]};
+   const wasExisting=result===existing;
+   if(wasExisting){remember(existing,'导入覆盖前');data.tags=mergeTags(existing.tags,data.tags);}
+   Object.assign(result,data,wasExisting?{createdAt:result.createdAt,updatedAt:now()}:{});
+   if(!wasExisting)records.push(result);
+   if(id!==undefined)remap.set(id,result.id);
+   pending.push([result,related]);imported++;
+  }
+  for(const [result,related] of pending)setLinks(result,[...result.related,...related.map(id=>remap.get(id)).filter(Number.isSafeInteger)]);
+  const batch=imported?rememberImport(before,imported,[...new Set(pending.map(([row])=>row.id))]):null;
+  category='';$('search').value='';const saved=persist();render();
+  const resultActions=node('div',undefined,'actions');
+  if(batch)resultActions.append(button('撤销本次导入',()=>undoImport(batch)));
+  resultActions.append(button('完成',()=>$('sheet').close(),'primary'));
+  launch('已导入 '+imported+' 条',[resultActions]);
+  if(!saved)$('error').textContent='本次导入未写入手机。';
+
+ },'primary');apply.disabled=true;
+ let staged=[],invalidRows=0;
+ function displayImportPlan(){
+  if(!staged.length)return;
+  const plan=importPlan(staged,policy.selectedIndex);
+  const summary='新增 '+plan.additions+' · 重复 '+plan.duplicates+' · 密码有变化 '+plan.changed+' · 跳过 '+(plan.skipped+invalidRows);
+  const lines=staged.map((row,index)=>plan.statuses[index]+' / '+recordTitle(row)+' / '+row.category+(row.tags?' / '+row.tags:''));
+  preview.textContent=[summary,...lines].join('\n');
+ }
+ policy.onchange=displayImportPlan;
+ let previewVersion=0;
+ let previewTimer;
+ function resetPreview(){
+  clearTimeout(previewTimer);previewVersion++;staged=[];
+  apply.disabled=true;preview.hidden=true;$('error').textContent='';
+ }
+ function queuePreview(){
+  resetPreview();
+  if(method===1?!raw.value.trim():!file.files.length)return;
+  preview.textContent='正在读取…';preview.hidden=false;
+  const version=previewVersion;
+  previewTimer=setTimeout(()=>readPreview(version),150);
+ }
+ async function readPreview(version){
+  const current=()=>version===previewVersion&&box.isConnected&&$('sheet').open;
+  if(!current())return;
+  const selection=method;
+  try{
+   const source=selection===1?null:file.files[0];
+   if(source&&source.size>16*1024*1024)throw Error('文件超过 16 MB 限制。');
+   const data=source?(typeof native?.readImportText==='function'?native.readImportText():await source.text()):raw.value;
+   if(data===null)throw Error('无法读取所选文件。请重新选择手机本地的 CSV 或备份文件。');
+   const result=selection===2?{rows:await unpack(data,password.value),skipped:0}:parseTable(data,autoTags.checked);
+   if(!current())return;
+   staged=result.rows;invalidRows=result.skipped;
+   displayImportPlan();
+   apply.disabled=false;
+  }catch(error){
+   if(!current())return;
+   preview.textContent=error.message;
+  }
+ }
+ file.onchange=queuePreview;
+ for(const input of [raw,password,autoTags])input.oninput=queuePreview;
+ function choose(index){
+  method=index;file.value='';resetPreview();
+  fileLabel.style.display=index===1?'none':'';
+  rawLabel.style.display=index===1?'':'none';
+  passwordLabel.style.display=index===2?'':'none';
+  autoLabel.style.display=index===2?'none':'flex';
+  file.accept=index===2?'.pvault':'.csv,.tsv';
+  [...methods.children].forEach((el,i)=>el.setAttribute('aria-pressed',i===index));
+ }
+ for(const [index,label] of ['表格文件','粘贴','备份恢复'].entries())methods.append(button(label,()=>choose(index)));
+ choose(0);
+ const actions=node('div',undefined,'actions');
+ const clear=button('清空',()=>{
+  file.value=raw.value=password.value=target.value='';policy.selectedIndex=0;staged=[];
+  resetPreview();
+ });
+ actions.append(apply,clear);
+ launch('批量导入',[box,preview,actions]);
+}
+try{localStorage.removeItem('pixel-vault-export-password-v1')}catch{}
+function exportCsv(rows){
+ const columns=['记录编号','记录类型','名称','网址','账号','密码／验证资料／二维码内容','分类','标签','备注','二维码图片 Data URL','录入时间','更新时间','置顶','手动关联记录编号','同站及手动关联记录编号'];
+ const quote=value=>{
+  let text=String(value??'');
+  if(/^[\s\uFEFF]*[=+\-@＝＋－＠]|^[\t\r\n]/.test(text))text="'"+text;
+  return '"'+text.replace(/"/g,'""')+'"';
+ };
+ const data=rows.map(row=>[row.id,types[row.type],row.name,row.url,row.account,row.password,row.category,row.tags,row.note,
+ row.qrImage,row.createdAt,row.updatedAt,row.pinned?'是':'否',linked(row).map(other=>other.id).join(' / '),
+ visibleLinks(row).map(other=>other.id).join(' / ')]);
+ return '\uFEFF'+[columns,...data].map(row=>row.map(quote).join(',')).join('\r\n')+'\r\n';
+}
+function exporter(selected=[]){
+ const box=node('div',undefined,'fields'),scope=node('select'),format=node('select');
+ for(const label of ['CSV 表格','密码本备份（明文）','加密备份（换机恢复）'])format.append(node('option',label));
+ const scopes=[{label:'全部已保存记录',rows:records}];
+ if(category)scopes.push({label:'当前分类 / '+category,rows:records.filter(r=>r.category===category)});
+ if(selected.length)scopes.push({label:'选中的记录',rows:selected});
+ for(const item of scopes)scope.append(node('option',item.label));
+ if(selected.length)scope.selectedIndex=scopes.length-1;
+ const summary=node('p',undefined,'muted');
+ function updateScope(){summary.textContent=scopes[scope.selectedIndex].rows.length+' 条 · 不含最近记录'}
+ scope.onchange=updateScope;updateScope();
+ const hint=node('p',undefined,'muted'),credentials=node('div',undefined,'fields');
+ const password=node('input'),repeat=node('input');
+ for(const field of [password,repeat]){field.type='password';field.autocomplete='new-password'}
+ credentials.append(labeled('备份密码（至少 8 个字符）',password),labeled('再次输入',repeat));
+ function updateFormat(){
+  const secure=format.selectedIndex===2;
+  credentials.hidden=!secure;
+  hint.textContent=secure?'恢复时需要这份备份的密码。':'导出文件未加密，包含密码和验证资料。请私下保存。';
+  if(!secure)password.value=repeat.value='';
+ }
+ credentials.style.display='none';
+ format.onchange=()=>{updateFormat();credentials.style.display=credentials.hidden?'none':''};
+ updateFormat();
+ box.append(hint,labeled('文件格式',format),labeled('导出范围',scope),summary,credentials);
+ const save=button('导出文件',async()=>{
+  const rows=scopes[scope.selectedIndex].rows;
+  if(!rows.length){$('error').textContent='没有可导出的记录。';return}
+  const csv=format.selectedIndex===0;
+  const secure=format.selectedIndex===2;
+  if(secure&&(password.value.length<8||password.value!==repeat.value)){
+   $('error').textContent='请填写至少 8 个字符，两次输入要一致。';return;
+  }
+  let data;
+  save.disabled=true;
+  try{
+   data=secure?await packEncrypted(rows,password.value):csv?exportCsv(rows):JSON.stringify({format:'pixel-vault-plain-v1',records:rows});
+  }catch{
+   if(save.isConnected)$('error').textContent='未能生成备份，请重试。';
+   return;
+  }finally{save.disabled=false}
+  if(!save.isConnected)return;
+  password.value=repeat.value='';
+  const name=csv?'密码本.csv':'密码本.pvault';
+  const mime=csv?'text/csv':'application/octet-stream';
+  if(native){native.exportData(data,csv);$('sheet').close();return}
+  const blob=new Blob([data],{type:mime});
+  const url=URL.createObjectURL(blob),anchor=node('a');
+  anchor.href=url;anchor.download=name;
+  anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  $('sheet').close();notify('导出文件已下载');
+ },'primary');
+ launch('导出已保存记录',[box,save]);
+}
+async function packEncrypted(rows,password){
+ const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+ const bytes=await crypto.subtle.encrypt({name:'AES-GCM',iv},await keyFor(password,salt),encoder.encode(JSON.stringify(rows)));
+ const hex=value=>Array.from(new Uint8Array(value),byte=>byte.toString(16).padStart(2,'0')).join('');
+ return JSON.stringify({format:'pixel-vault-v1',salt:hex(salt),iv:hex(iv),data:hex(bytes)});
+}
+$('add').onclick=()=>editor();$('history').onclick=showHistory;
+ $('transfer').onclick=()=>{
+  const choices=node('div',undefined,'fields');
+  choices.append(button('批量导入',importer,'secondary'),button('导出已保存记录',exporter));
+  launch('导入与备份',[choices]);
+ };
+$('close').onclick=()=>$('sheet').close();$('sheet').onclose=()=>{if(!$('sheet').open)$('content').replaceChildren()};
+let searchFrame=0;
+$('search').oninput=()=>{
+ if(searchFrame)return;
+ searchFrame=requestAnimationFrame(()=>{searchFrame=0;render()});
+};
+$('clearSearch').onclick=()=>{
+ cancelAnimationFrame(searchFrame);searchFrame=0;
+ $('search').value='';render();$('search').focus();
+};
+render();
+if(recoveredLocal)notify('主文件读取失败，已打开上一次保存的本地恢复副本');
+if(vaultUnavailable){
+ for(const id of ['add','transfer','history'])$(id).disabled=true;
+ notify('本地记录无法读取，请保留应用数据');
+}
+</script>
+</html>

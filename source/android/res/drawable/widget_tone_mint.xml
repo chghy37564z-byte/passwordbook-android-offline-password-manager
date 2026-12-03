@@ -1,0 +1,6 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android" android:paddingMode="stack">
+    <item android:drawable="@drawable/widget_palette_mint" />
+    <item android:left="5dp" android:top="6dp" android:right="6dp" android:bottom="7dp">
+        <bitmap android:src="@drawable/glitch_diagonal_tile" android:tileMode="repeat" />
+    </item>
+</layer-list>
