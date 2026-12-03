@@ -2,7 +2,7 @@
 
 **适用设备：Android 8.0 及以上的安卓手机。** 下载 APK 到手机安装。
 
-密码本在手机本地离线运行，无需注册或联网。可记录账号密码、验证资料和二维码，并用搜索、分类和标签快速查找。支持浏览器 CSV 批量导入、CSV 导出和加密换机备份。
+**密码本是一款用来记录和管理网站账号与密码的安卓手机应用。** 每条记录可以分别填写网站名称、网址、登录账号和密码，方便分类和查找。应用在手机本地离线运行，无需注册或联网。支持浏览器 CSV 导入、CSV 导出和加密备份，也可保存验证资料和二维码。
 
 [下载密码本 1.48（APK）](https://github.com/chghy37564z-byte/passwordbook-android-offline-password-manager/releases/download/v1.48/passwordbook-1.48.apk) · [仓库备用下载](./密码本-1.48.apk?raw=true) · [SHA-256 校验值](./SHA256SUMS.txt)
 
