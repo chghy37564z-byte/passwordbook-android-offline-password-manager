@@ -4,7 +4,7 @@
 
 密码本在手机本地离线运行，无需注册或联网。可记录账号密码、验证资料和二维码，并用搜索、分类和标签快速查找。支持浏览器 CSV 批量导入、CSV 导出和加密换机备份。
 
-[下载密码本 1.48（APK）](https://github.com/chghy37564z-byte/passwordbook/releases/download/v1.48/passwordbook-1.48.apk) · [仓库备用下载](./密码本-1.48.apk?raw=true) · [SHA-256 校验值](./SHA256SUMS.txt)
+[下载密码本 1.48（APK）](https://github.com/chghy37564z-byte/passwordbook-xiaomi-android-offline-password-manager/releases/download/v1.48/passwordbook-1.48.apk) · [仓库备用下载](./密码本-1.48.apk?raw=true) · [SHA-256 校验值](./SHA256SUMS.txt)
 
 ## 界面风格
 
