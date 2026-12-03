@@ -1,8 +1,14 @@
-# 密码本
+# 密码本 · Android 手机应用
 
-一款离线运行的 Android 密码记录工具。用来整理账号密码、验证资料和二维码，支持搜索、批量导入导出以及桌面小部件。界面采用复古像素风，使用紫色网格、阶梯边框和独立的快捷键配色。
+**适用设备：Android 8.0 及以上的安卓手机。** 下载 APK 到手机安装。已在小米手机验证。
 
-[下载密码本 1.48（APK）](https://github.com/chghy37564z-byte/passwordbook/releases/download/v1.48/passwordbook-1.48.apk) · [仓库备用下载](./密码本-1.48.apk?raw=true) · [SHA-256 校验值](./SHA256SUMS.txt) · [截图总览](./screenshots/00-review.png)
+密码本在手机本地离线运行，无需注册或联网。可记录账号密码、验证资料和二维码，并用搜索、分类和标签快速查找。支持浏览器 CSV 批量导入、CSV 导出和加密换机备份。
+
+[下载密码本 1.48（APK）](https://github.com/chghy37564z-byte/passwordbook/releases/download/v1.48/passwordbook-1.48.apk) · [仓库备用下载](./密码本-1.48.apk?raw=true) · [SHA-256 校验值](./SHA256SUMS.txt)
+
+## 界面风格
+
+采用复古数码与像素风。应用里用紫色网格、像素锁和阶梯边框，桌面小部件加入斜纹和错位像素。搜索、新增和最近记录有各自的按键颜色，每个按键也可单独换色。
 
 ![密码本功能截图总览](./screenshots/00-review.png)
 
